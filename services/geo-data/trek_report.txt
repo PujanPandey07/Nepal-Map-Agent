@@ -1,0 +1,396 @@
+﻿Pager usage is off.
+Timing is off.
+
+================================================================
+ 0. OVERVIEW: rows per table
+================================================================
+     table_name     |  rows   
+--------------------+---------
+ planet_osm_point   |  218996
+ planet_osm_line    |  769270
+ planet_osm_polygon | 8744918
+(3 rows)
+
+
+================================================================
+ 1. ROUTE RELATIONS by type (hiking, foot, bicycle, road ...)
+================================================================
+         route         | routes | named | total_km 
+-----------------------+--------+-------+----------
+ road                  |   4051 |   766 |    47821
+ hiking                |    407 |   384 |     4648
+ bus                   |    202 |   198 |      732
+ power                 |    111 |     0 |     1094
+ tempo                 |     47 |    47 |       60
+ microbus              |     40 |    40 |       94
+ bus;microbus          |     23 |    23 |       40
+ foot                  |     19 |    15 |      101
+ micro                 |     15 |    15 |       34
+ railway               |     12 |    12 |      139
+ Janata Yatayat Bus    |     10 |    10 |       18
+ swyambhu yatayt       |      8 |     8 |       30
+ microbus;tempo        |      6 |     6 |       10
+ bicycle               |      1 |     1 |       10
+ Bishalnagar micro Bus |      1 |     1 |        7
+(15 rows)
+
+
+================================================================
+ 2. HIKING / FOOT ROUTES: top 60 by length
+    network: iwn=international nwn=national rwn=regional lwn=local
+================================================================
+ relation_id |                  name                  | route  | network | ref |  from_  |     to_     |  km   
+-------------+----------------------------------------+--------+---------+-----+---------+-------------+-------
+     1328173 | Manaslu Circuit                        | hiking | nwn     |     |         |             | 105.2
+     1187310 | Annapurna Circuit                      | hiking | nwn     | AC  |         |             | 104.2
+    19876603 | Manaslu                                | hiking | nwn     |     |         |             | 103.9
+     7837105 | Numbur Cheese Circuit                  | hiking | nwn     |     |         |             |  88.4
+    12664915 | Kanchendjunga 1: Suketar - Base Camp   | hiking |         |     |         |             |  84.6
+    11104197 | Upper Dolpo Circuit                    | hiking | nwn     | UD  |         |             |  76.3
+    17388980 | Siraanchaur to Bhijer                  | hiking | nwn     |     |         |             |  71.0
+    17386583 | Lumthi to Simikot                      | hiking | nwn     |     |         |             |  70.4
+    11107384 | Jomsom to Dolpo                        | hiking | nwn     | J2D |         |             |  65.6
+    19876051 | Lumba Samba Pass                       | hiking | nwn     |     |         |             |  61.0
+    19876391 | Tashi Labsa La                         | hiking | nwn     |     |         |             |  58.7
+    17389384 | Tilman's Pass                          | hiking | nwn     |     |         |             |  56.0
+    18211794 | Darchula to Khandeshwari               | hiking | nwn     |     |         |             |  54.7
+    12664914 | Kanchendjunga 2: Taplejung - Base Camp | hiking |         |     |         |             |  53.9
+     9387979 | Makalu base camp trek with Arun valley | hiking | nwn     | MT  |         |             |  52.5
+    12658318 | Jugal Himal                            | hiking | nwn     |     |         |             |  51.7
+    19876645 | Annapurna                              | hiking | nwn     |     |         |             |  51.1
+    20268170 | Mundum Trek                            | hiking | nwn     |     |         |             |  45.7
+     1187310 | Annapurna Circuit                      | hiking | nwn     | AC  |         |             |  43.0
+     1634863 | Naar-Phu trek                          | hiking | nwn     | NPT |         |             |  42.9
+    19876507 | Tama Koshi 2 Bhote Koshi               | hiking | nwn     |     |         |             |  42.5
+    17641200 | Kaigoan to Sanduwa                     | hiking | nwn     |     |         |             |  42.1
+     1328173 | Manaslu Circuit                        | hiking | nwn     |     |         |             |  41.4
+    20249266 | (no name)                              | hiking |         |     | Deurali | Taksindu La |  40.9
+    11096629 | Dhaulagiri Trek                        | hiking | nwn     | DT  |         |             |  38.7
+    11074323 | Tsum Valley trek                       | hiking | nwn     | TV  |         |             |  38.1
+    11096629 | Dhaulagiri Trek                        | hiking | nwn     | DT  |         |             |  38.0
+    19876087 | Molung Pokhari                         | hiking | nwn     |     |         |             |  37.5
+    15961817 | GHT lower trails                       | hiking | nwn     |     |         |             |  37.0
+    17386583 | Lumthi to Simikot                      | hiking | nwn     |     |         |             |  36.8
+     1187310 | Annapurna Circuit                      | hiking | nwn     | AC  |         |             |  35.9
+    19876422 | Tamakoshi Valley                       | hiking | nwn     |     |         |             |  34.6
+    12648197 | Ganesh Himal Trail                     | hiking | nwn     |     |         |             |  34.3
+     6829677 | Mera Peak trek (via Zatrw La)          | hiking | nwn     |     |         |             |  34.0
+    17641583 | Tiuche Lake                            | hiking | nwn     |     |         |             |  33.4
+    11104197 | Upper Dolpo Circuit                    | hiking | nwn     | UD  |         |             |  33.3
+    19876104 | Sherpani Amphu Laptsa                  | hiking | nwn     |     |         |             |  32.8
+    17388964 | Piplang to Siraanchaur                 | hiking | nwn     |     |         |             |  31.6
+    17641765 | Dudh Kund                              | hiking | nwn     |     |         |             |  31.0
+    19876645 | Annapurna                              | hiking | nwn     |     |         |             |  30.9
+    15961817 | GHT lower trails                       | hiking | nwn     |     |         |             |  30.2
+    11107384 | Jomsom to Dolpo                        | hiking | nwn     | J2D |         |             |  30.1
+    19876659 | Sangda La                              | hiking | nwn     |     |         |             |  30.1
+    17641449 | Miristi Khola                          | hiking | nwn     |     |         |             |  29.1
+    11104197 | Upper Dolpo Circuit                    | hiking | nwn     | UD  |         |             |  29.0
+    18215493 | Lampata to Kawadi                      | hiking | nwn     |     |         |             |  28.7
+    11245426 | Sin La                                 | hiking | nwn     |     |         |             |  28.6
+    18216113 | Puwa to Talphi                         | hiking | nwn     |     |         |             |  28.4
+     4867746 | GosainKunda Trek                       | hiking | nwn     |     |         |             |  27.8
+    11109999 | DHORPATAN TREK                         | hiking | nwn     |     |         |             |  27.6
+     1269089 | Langtang Trek                          | hiking | nwn     |     |         |             |  26.6
+    19267496 | Mardi Himal trek                       | hiking | rwn     | MH  |         |             |  26.6
+    18246650 | Juphal to Pelma                        | hiking | nwn     |     |         |             |  26.1
+    19875975 | Kanchendjunga 2 Base Camp              | hiking | nwn     |     |         |             |  25.4
+    12664914 | Kanchendjunga 2: Taplejung - Base Camp | hiking |         |     |         |             |  25.4
+    17388964 | Piplang to Siraanchaur                 | hiking | nwn     |     |         |             |  25.2
+    11077478 | Tilicho Trek                           | hiking | nwn     | TT  |         |             |  24.9
+    19875975 | Kanchendjunga 2 Base Camp              | hiking | nwn     |     |         |             |  24.4
+    13572063 | Ghang La track                         | foot   | nwn     |     |         |             |  24.1
+    17395262 | Bhote Koshi to Balephi Khola           | hiking | nwn     |     |         |             |  23.2
+(60 rows)
+
+
+================================================================
+ 3. WHICH TAGS do hiking/foot routes carry? (how rich is the data)
+    (route_name, route_pref_color, nwn/rwn... are added by osm2pgsql itself, ignore them)
+================================================================
+       key        | routes_with_tag 
+------------------+-----------------
+ route_pref_color |             426
+ route            |             426
+ name             |             399
+ route_name       |             399
+ network          |             379
+ nwn              |             328
+ ref              |              72
+ nwn_ref          |              69
+ rwn              |              35
+ roundtrip        |              34
+ from             |              33
+ wikidata         |              30
+ to               |              28
+ osmc:symbol      |              27
+ description      |              26
+ operator         |              21
+ symbol           |              19
+ distance         |              16
+ lwn              |              13
+ name:en          |               5
+ sac_scale        |               5
+ alt_name:2       |               4
+ alt_name:3       |               4
+ alt_name:1       |               4
+ via              |               3
+ colour           |               3
+ description:en   |               3
+ rwn_ref          |               2
+ name:zh          |               2
+ short_name       |               2
+ tag              |               2
+ website          |               1
+ tourism          |               1
+(33 rows)
+
+
+================================================================
+ 4. FAMOUS TREKS: do they exist as named routes?
+    (searches route relations by name; empty = not mapped as a route)
+================================================================
+         trek          | matches |                                                                                                                                                                                                                                                                                                                                                                   found                                                                                                                                                                                                                                                                                                                                                                    
+-----------------------+---------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Dolpo                 |      35 | Jomsom to Dolpo [hiking, 0 km] | Jomsom to Dolpo [hiking, 1 km] | Jomsom to Dolpo [hiking, 20 km] | Jomsom to Dolpo [hiking, 30 km] | Jomsom to Dolpo [hiking, 4 km] | Jomsom to Dolpo [hiking, 66 km] | Jomsom to Dolpo [hiking, 6 km] | Jomsom to Dolpo [hiking, 7 km] | Lower Dolpo Circuit [hiking, 5 km] | Upper Dolpo Circuit [hiking, 0 km] | Upper Dolpo Circuit [hiking, 10 km] | Upper Dolpo Circuit [hiking, 17 km] | Upper Dolpo Circuit [hiking, 1 km] | Upper Dolpo Circuit [hiking, 20 km] | Upper Dolpo Circuit [hiking, 29 km] | Upper Dolpo Circuit [hiking, 33 km] | Upper Dolpo Circuit [hiking, 4 km] | Upper Dolpo Circuit [hiking, 5 km] | Upper Dolpo Circuit [hiking, 6 km] | Upper Dolpo Circuit [hiking, 76 km]
+ Annapurna             |      18 | Annapurna Base Camp Trek [hiking, 20 km] | Annapurna Base Camp Trek [hiking, 4 km] | Annapurna Circuit [hiking, 0 km] | Annapurna Circuit [hiking, 104 km] | Annapurna Circuit [hiking, 10 km] | Annapurna Circuit [hiking, 19 km] | Annapurna Circuit [hiking, 1 km] | Annapurna Circuit [hiking, 2 km] | Annapurna Circuit [hiking, 36 km] | Annapurna Circuit [hiking, 3 km] | Annapurna Circuit [hiking, 43 km] | Annapurna Circuit [hiking, 4 km] | Annapurna [hiking, 31 km] | Annapurna [hiking, 51 km] | Annapurna [hiking, 9 km]
+ Helambu / Gosainkunda |      11 | GosainKunda Trek [hiking, 1 km] | GosainKunda Trek [hiking, 28 km] | GosainKunda Trek [hiking, 4 km] | GosainKunda Trek [hiking, 6 km] | Helambu Trek [hiking, 15 km] | Helambu Trek [hiking, 16 km] | Helambu Trek [hiking, 4 km] | Helambu Trek [hiking, 9 km] | Panchkhal ΓÇö Helambu [road, 0 km] | Panchkhal ΓÇö Helambu [road, 54 km] | Panchkhal ΓÇö Helambu [road, 5 km]
+ Makalu                |       4 | Makalu Basecamp [hiking, 20 km] | Makalu base camp trek with Arun valley [hiking, 0 km] | Makalu base camp trek with Arun valley [hiking, 1 km] | Makalu base camp trek with Arun valley [hiking, 52 km]
+ Manaslu               |       4 | Manaslu Circuit [hiking, 105 km] | Manaslu Circuit [hiking, 41 km] | Manaslu [hiking, 104 km] | Manaslu [hiking, 14 km]
+ Mardi Himal           |       4 | Mardi Himal Base Camp Trail [hiking, 1 km] | Mardi Himal trek [hiking, 27 km] | Mardi Himal trek [hiking, 4 km]
+ Everest               |       3 | Everest South Col [hiking, 13 km] | NP:Everest Highway [road, 31 km] | τÅáτ⌐åµ£ùτÄ¢σ│░σîùσ¥íτÖ╗Θí╢Φ╖»τ║┐ [hiking, 11 km]
+ Great Himalaya Trail  |       2 | GHT lower trails [hiking, 30 km] | GHT lower trails [hiking, 37 km]
+ Langtang              |       2 | Langtang Trek [hiking, 27 km] | Langtang Trek [hiking, 4 km]
+ Tsum Valley           |       1 | Tsum Valley trek [hiking, 38 km]
+ Gokyo                 |       0 | 
+ Kanchenjunga          |       0 | 
+ Mustang               |       0 | 
+ Poon Hill / Ghorepani |       0 | 
+ Rara                  |       0 | 
+ Three Passes          |       0 | 
+(16 rows)
+
+
+================================================================
+ 5a. TRAILS (ways): how many km of each path type
+================================================================
+  highway  | segments | named | total_km 
+-----------+----------+-------+----------
+ path      |   264091 |  3148 |   107478
+ track     |    91810 |   600 |    43961
+ footway   |    11955 |   500 |     2299
+ steps     |     1145 |    69 |      116
+ bridleway |       57 |     6 |       19
+(5 rows)
+
+
+ 5b. Trail difficulty (sac_scale) on paths/tracks
+         sac_scale         | segments |   km   
+---------------------------+----------+--------
+ (not tagged)              |   366541 | 151376
+ mountain_hiking           |     1110 |   1327
+ hiking                    |     1067 |    735
+ alpine_hiking             |      172 |    183
+ demanding_mountain_hiking |      121 |    168
+ difficult_alpine_hiking   |       28 |     63
+ demanding_alpine_hiking   |       19 |     21
+(7 rows)
+
+
+ 5c. Trail visibility / surface tagging coverage
+ trail_segments | with_visibility | with_surface | with_name 
+----------------+-----------------+--------------+-----------
+         369058 |            1286 |        46888 |      4323
+(1 row)
+
+
+================================================================
+ 6a. TREKKING POINTS: accommodation, viewpoints, camping
+================================================================
+     tourism     | total | named | with_altitude 
+-----------------+-------+-------+---------------
+ hotel           |  3677 |  2468 |            53
+ guest_house     |  2309 |  1177 |            41
+ viewpoint       |  1395 |   223 |            38
+ attraction      |   994 |   274 |             1
+ information     |   565 |   191 |             9
+ camp_site       |   529 |   133 |            79
+ hostel          |   511 |   244 |             1
+ apartment       |   476 |    34 |             0
+ artwork         |   297 |    94 |             1
+ alpine_hut      |   122 |    66 |             3
+ picnic_site     |    76 |    28 |             0
+ museum          |    54 |    34 |             2
+ chalet          |    51 |     9 |             0
+ motel           |    42 |    17 |             0
+ wilderness_hut  |    14 |     8 |             1
+ caravan_site    |    13 |     8 |             0
+ theme_park      |    10 |     6 |             0
+ gallery         |     8 |     8 |             0
+ yes             |     7 |     4 |             0
+ aquarium        |     5 |     5 |             0
+ αñ¬αñ₧αÑìαñÜαñòαñ╛αÑçαñ╢αÑÇ αññαÑÇαñ░αÑìαñÑαñ╕αÑìαñÑαñ▓ |     4 |     4 |             0
+ homestay        |     2 |     2 |             0
+ gate            |     1 |     0 |             0
+ camp_pitch      |     1 |     1 |             0
+ Home Stay       |     1 |     0 |             0
+(25 rows)
+
+
+ 6b. Mountains, passes and trail amenities
+           kind           | total | named | with_altitude 
+--------------------------+-------+-------+---------------
+ peak (natural=peak)      |  4052 |   851 |          3354
+ pass (mountain_pass=yes) |  1224 |  1167 |           216
+ saddle (natural=saddle)  |   497 |   243 |           355
+ glacier (polygon)        |  3841 |   154 |             2
+ shelter                  |   642 |   146 |             4
+ drinking_water           |  1838 |   457 |             6
+ monastery / gompa        |    23 |    23 |             0
+ helipad                  |   127 |    25 |             2
+(8 rows)
+
+
+ 6c. Highest named peaks (checks altitude quality)
+              name              |      name_en       |   ele   
+--------------------------------+--------------------+---------
+ τÅáτ⌐åµ£ùτÄ¢σ│░ α╜çα╜╝α╝ïα╜ÿα╜╝α╝ïα╜éα╛│α╜äα╝ïα╜ÿα╝ì αñ╕αñùαñ░αñ«αñ╛αñÑαñ╛   | Mount Everest      | 8848.86
+ τÅáτ⌐åµ£ùτÄ¢σìùσ│░                   | Everest South Peak | 8749
+ Kangchenjunga                  | Kangchenjunga      | 8586
+ µ┤¢σ¡Éσ│░ α╜úα╛╖α╜╝α╝ïα╜óα╛⌐α╜║ αñ▓αÑìαñ╣αÑïαññαÑìαñ╕αÑç               | Lhotse             | 8516
+ Yalung Kang                    |                    | 8505
+ αñ«αñòαñ╛αñ▓αÑü Θ⌐¼σìíΘ▓üσ│░                  | Mount Makalu       | 8485
+ Kangchenjunga South            |                    | 8476
+ Kangchenjunga Central          |                    | 8473
+ αñ▓αÑìαñ╣αÑïαññαÑìαñ╕αÑç αñ¿αÑüαñ¬ αÑº                     | Lhotse Nup I       | 8415
+ µ┤¢σ¡ÉΣ╕¡Σ╕Çσ│░ α╜úα╛╖α╜╝α╝ïα╜óα╛⌐α╜║α╝ïα╜Çα╛▒α╜▓α╝ïα╝í αñ▓αÑìαñ╣αÑïαññαÑìαñ╕αÑç αñ«αñºαÑìαñ» αÑº | Lhotse Middle I    | 8410
+ µ┤¢σ¡ÉΣ╕£σ│░ α╜úα╛╖α╜╝α╝ïα╜óα╛⌐α╜║α╝ïα╜ñα╜ó αñ▓αÑìαñ╣αÑïαññαÑìαñ╕αÑç αñ╢αñ╛αñ░      | Lhotse Shar        | 8382
+ µ┤¢σ¡ÉΣ╕¡Σ║îσ│░ α╜úα╛╖α╜╝α╝ïα╜óα╛⌐α╜║α╝ïα╜Çα╛▒α╜▓α╝ïα╝ó             | Lhotse Middle II   | 8372
+ µ┤¢σ¡ÉσîùΣ╕Çσ│░ α╜úα╛╖α╜╝α╝ïα╜óα╛⌐α╜║α╝ïα╜ûα╛▒α╜äα╝ïα╝í            | Lhotse North I     | 8275
+ αñÜαÑïαñ»αÑü α╜çα╜╝α╝ïα╜ûα╜╝α╝ïα╜æα╜ûα╜┤α╝ïα╜í σìôσÑÑσÅïσ│░          | Cho Oyu            | 8201
+ Dhaulagiri                     | Dhaulagiri         | 8167
+(15 rows)
+
+
+================================================================
+ 7. LANDMARK CHECKLIST: are key trek stops mapped, with altitude?
+================================================================
+        landmark        | found |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      details                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
+------------------------+-------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Machapuchare Base Camp |     0 | 
+ Samagaun               |     0 | 
+ Annapurna Base Camp    |     1 | Annapurna Base Camp - ABC (αñàαñ¿αÑìαñ¿αñ¬αÑéαñ░αÑìαñú αñåαñºαñ╛αñ░ αñ╢αñ┐αñ╡αñ┐αñ░) (information, ele=-)
+ Gorak Shep             |     1 | αñùαÑïαñ░αñò αñ╢αÑçαñ¬ (hamlet, ele=5175)
+ Gosainkunda            |     1 | New Gosainkunda Lodge & Restaurant (alpine_hut, ele=-)
+ Kyanjin Gompa          |     1 | ? (attraction, ele=-)
+ Larkya La              |     1 | αñ▓αñ╛αñ░αÑìαñòαÑìαñ»αñ╛ αñ▓αñ╛ (saddle, ele=5106)
+ Everest Base Camp      |     2 | Everest Base Camp (camp_site, ele=5364) | Everest Base Camp Monument (?, ele=-)
+ Kala Patthar           |     2 | Kala Patthar (peak, ele=5645) | Old Kala Patthar (?, ele=-)
+ Namche Bazaar          |     3 | ? (guest_house, ele=-) | ? (viewpoint, ele=-) | αñ¿αñ╛αñ«αÑìαñÜαÑç αñ¼αñ£αñ╛αñ░ (village, ele=3440)
+ Tengboche              |     3 | ? (guest_house, ele=-) | Tengboche (village, ele=3867)
+ Ghorepani              |     4 | German Bakery Ghorepani (?, ele=-) | Ghorepani Thati (?, ele=-) | Ghorepani (village, ele=-) | Vamarkot-Ghorepani (?, ele=3025.5)
+ Lobuche                |     4 | Lobuche East (peak, ele=6090) | Lobuche West (peak, ele=6135) | ? (viewpoint, ele=-) | αñ▓αÑïαñ¼αÑüαñÜαÑç (hamlet, ele=4910)
+ Lo Manthang            |     4 | ? (?, ele=-) | Lo Manthang Guesthouse (guest_house, ele=-) | Lo Manthang (town, ele=-) | ? (restaurant, ele=-)
+ Poon Hill              |     4 | ? (?, ele=-) | Poon Hill (hotel, ele=-) | Poon Hill Restaurant and Tea Shop (restaurant, ele=-) | Pun Danda (peak, ele=3210)
+ Thorong La             |     4 | Thorong La (hotel, ele=-) | Thorong La (saddle, ele=5416) | Thorong top tea shop (cafe, ele=-) | ? (viewpoint, ele=-)
+ Dingboche              |     5 | Dingboche (hamlet, ele=4410) | ? (?, ele=-) | ? (guest_house, ele=-) | ? (restaurant, ele=-)
+ Lukla                  |     5 | ? (guest_house, ele=-) | Lukla Lodge (guest_house, ele=2826) | Lukla Outdoor (?, ele=-) | Lukla postman office (post_office, ele=-) | αñ¿αÑçαñ¬αñ╛αñ▓ (village, ele=2850)
+ Gokyo                  |     7 | ? (clinic, ele=-) | Gokyo (hamlet, ele=4750) | Gokyo Resort (guest_house, ele=-) | Gokyo Ri (peak, ele=5357) | Gokyo Ri (viewpoint, ele=-) | ? (guest_house, ele=-) | ? (hotel, ele=-)
+ Jomsom                 |    17 | Bus to Jomsom (?, ele=-) | ? (?, ele=-) | ? (guest_house, ele=-) | Hotel Jomsom and Restaurant (hotel, ele=-) | Hotel Jomsom (guest_house, ele=-) | Hotel Jomsom View (hotel, ele=-) | Jomsom Alpen Rose (hotel, ele=-) | Jomsom Thakali Bhanxa Bhar (restaurant, ele=-) | Jomsom Thakali Hotel and Restaurant (restaurant, ele=-) | Jomsom Thakali Kitchen (restaurant, ele=-) | Jomsom (village, ele=-) | Old Jomsom (?, ele=-) | Prashun Store (?, ele=-) | Shree Gandaki Boarding School, Jomsom (school, ele=-)
+ Langtang               |    21 | ? (bus_station, ele=-) | ? (clinic, ele=-) | ? (guest_house, ele=-) | ? (hotel, ele=-) | Hotel Langtang View (?, ele=-) | Hotel Langtang View (hotel, ele=-) | Langtang National Park Office (?, ele=-) | Langtang Outdoor (?, ele=-) | Langtang Ri Trekking & Expeditions (?, ele=-) | Langtang Valley Thanka Art (?, ele=-) | Langtang view hotel & lodge (hotel, ele=-) | Langtang Yak Wool & Tibetan Handicraft Shop (?, ele=-) | Radio Langtang (studio, ele=-) | Shree Langtang Snow View Secondary School (school, ele=-) | αñ▓αñ╛αñéαñùαñƒαñ╛αñéαñù (suburb, ele=3500) | αñ▓αñ╛αñÖαñƒαñ╛αñÖ αñ▓αñ┐αñ░αÑüαñÖ (peak, ele=7227) | αñ╣αÑïαñƒαñ▓ αñ▓αñ╛αñÖαñƒαñ╛αñÖ (restaurant, ele=-) | µ£ùσ╜ôµùÑ (peak, ele=7205)
+ Ghandruk               |    24 | ACAP, Ghandruk (?, ele=-) | Annapurna Ghandruk Ghodepani Transport Service Private LTD (?, ele=-) | Childcare centre, Ghandruk (hospital, ele=-) | Ghandruk Dental Care (dentist, ele=-) | Ghandruk Eco Village (hotel, ele=-) | Ghandruk Guest House and Restaurant (guest_house, ele=-) | Ghandruk Guesthouse And Restaurent (guest_house, ele=-) | Ghandruk Handicraft Center (?, ele=-) | Ghandruk Jeep Stand (taxi, ele=-) | Ghandruk Kirana Pasal (?, ele=-) | Ghandruk Kitchen (restaurant, ele=-) | Ghandruk Meshram Suppliers (?, ele=-) | Ghandruk-Nayapul Bus Ticket Counter (bus_station, ele=-) | Ghandruk-Nayapul Jeep Ticket (bus_station, ele=-) | Ghandruk Resturant (restaurant, ele=-) | Ghandruk (village, ele=2050) | Hari Chok Bus Station (bus_station, ele=-) | Hotel trekkers Sanctuary Ghandruk (hotel, ele=-) | Nepal Red Cross Society, Dhangsing/Ghandruk Sub Chapter (?, ele=-) | New Ghandruk Restaurant Khaja Ghar (restaurant, ele=-) | New Ghandruk Stationary (?, ele=-) | Purano Ghandruk (village, ele=-) | VDC, Ghandruk (?, ele=-)
+ Manang                 |    25 | District Development Committee, Manang (?, ele=-) | ? (?, ele=-) | ? (guest_house, ele=-) | Himalayan View Hotel, Bhimthang, Manang (hotel, ele=-) | ? (hotel, ele=-) | Hotel Manang (hostel, ele=-) | Hotel Manang (hotel, ele=-) | Hotel Royal Manang (hotel, ele=-) | Manang Artist Residency (?, ele=-) | Manang Culture Museum (museum, ele=-) | Manange Chautara (village, ele=-) | Manangey Gate (?, ele=-) | Manang Health Post (hospital, ele=-) | Manang Marshyangdi Club Office (?, ele=-) | Manang Momo (restaurant, ele=-) | Manang Society Monastery (?, ele=-) | ? (viewpoint, ele=-) | αñ«αñ¿αñ╛αñÖ (village, ele=-) | αñ«αñ¿αñ╛αñÖ αñùαÑüαñ«αÑìαñ¼αñ╛ (place_of_worship, ele=-) | αñ«αñ¿αñ╛αñÖ αñƒαÑìαñ░αñ╕αÑìαñƒ (bank, ele=-) | αñ«αñ¿αñ╛αñÖ αñ«αÑïαñ«αÑï αñÑαñòαñ╛αñ▓αÑÇ αñûαñ╛αñ¿αñ╛ αñ░ αñ░αÑçαñ╕αÑìαñƒαÑüαñ░αÑçαñ¿αÑìαñƒ (restaurant, ele=-) | αñ«αñ¿αñ╛αñÖ αñ╕αÑÇαñ¬αÑÇαñÅαñ╕ (school, ele=-)
+ Muktinath              |    89 | ? (bank, ele=-) | ? (car_wash, ele=-) | Dhaulagiri Muktinath Enterprises Pvt. Ltd. (?, ele=-) | ? (?, ele=-) | Hotel Muktinath (hotel, ele=-) | Hotel Shree Muktinath & Pot├íla Guest House (hotel, ele=-) | Lumbini-Muktinath (hotel, ele=-) | Muktinath Auto Center (?, ele=-) | Muktinath Bank (bank, ele=-) | Muktinath Bank Limited (bank, ele=-) | Muktinath Bikas Bank (bank, ele=-) | Muktinath Bikas Bank Limited (bank, ele=-) | Muktinath Bikas Bank Ltd (bank, ele=-) | Muktinath Bikas Bank Ltd. (bank, ele=-) | Muktinath Bikash Bank (bank, ele=-) | Muktinath Bikash Bank Limited (atm, ele=-) | Muktinath Bikash Bank Limited (bank, ele=-) | Muktinath Bikash Bank Ltd (bank, ele=-) | Muktinath Bikash Bank Ltd. (bank, ele=-) | Muktinath Bikash Bnak (bank, ele=-) | Muktinath Care Health Center Pvt. Ltd. (?, ele=-) | Muktinath Car House (?, ele=-) | Muktinath Development Bank (bank, ele=-) | Muktinath Development Bank Limited (bank, ele=-) | Muktinath Dham (place_of_worship, ele=-) | Muktinath Furniture (?, ele=-) | Muktinath Hospital (hospital, ele=-) | Muktinath Hotel (hotel, ele=-) | MUKTINATH JEWLLERS (?, ele=-) | Muktinath Jwellers (?, ele=-) | Muktinath Kastha Furnture Samil (?, ele=-) | Muktinath Lekali House & Party Palace (events_venue, ele=-) | Muktinath Liquior Shope (?, ele=-) | Muktinath Pond (place_of_worship, ele=-) | Muktinath Solar Power Suppliers (?, ele=-) | Muktinath Staff Hotel (hotel, ele=-) | Muktinath Temple (place_of_worship, ele=-) | Muktinath Temple Suresh Dahal Hous (place_of_worship, ele=-) | Muktinath Thakali Kitchen (restaurant, ele=-) | Muktinath Trades and Suppliers (?, ele=-) | New Muktinath Colour Center (?, ele=-) | Old Muktinath (hamlet, ele=-) | Shree Muktinath Bed Bidhya Aashram (school, ele=-) | Shree Muktinath Optical (?, ele=-) | αñ«αÑüαñòαÑìαññαñ┐αñ¿αñ╛αñÑ (hamlet, ele=-) | αñ«αÑüαñòαÑìαññαñ┐αñ¿αñ╛αñÑ αñ¼αñ┐αñòαñ╛αñ╢ αñ¼αÑêαñéαñò (bank, ele=-) | αñ«αÑüαñòαÑìαññαñ┐αñ¿αñ╛αñÑ αñ¼αñ┐αñòαñ╛αñ╕ αñ¼αÑêαñéαñòαñòαÑï αñÅαñƒαÑÇαñÅαñ« (atm, ele=-) | αñ«αÑüαñòαÑìαññαñ┐αñ¿αñ╛αñÑ αñ¼αñ┐αñòαñ╛αñ╕ αñ¼αÑêαñéαñò αñ▓αñ┐. (bank, ele=-) | αñ«αÑüαñòαÑìαññαñ┐αñ¿αñ╛αñÑ αñ¼αñ┐αñòαñ╛αñ╕ αñ¼αÑêαñéαñò αñ▓αñ┐αñ«αñ┐αñƒαÑçαñí (bank, ele=-) | αñ«αÑüαñòαÑìαññαñ┐αñ¿αñ╛αñÑαñ¼αÑêαñéαñò, αññαÑüαñ▓αñ╕αÑÇαñ¬αÑüαñ░ αñ╢αñ╛αñûαñ╛ (bank, ele=-) | αñ«αÑüαñòαÑìαññαñ┐αñ¿αñ╛αñÑ αñ«αñ¿αÑìαñªαñ┐αñ░ (place_of_worship, ele=-) | αñ«αÑüαñòαÑìαññαñ┐αñ¿αñ╛αñÑ αñ░αÑçαñ«αñ┐αñƒ (money_transfer, ele=-) | αñ╢αÑìαñ░αÑÇ αñ«αÑüαñòαÑìαññαñ┐αñ¿αñ╛αñÑ αñ½αñ╛αñ▓αÑìαñùαÑüαñ¿αñ¿αÑìαñª αñ£αÑüαñ╕ αñ¬αñ╛αñ╕αñ╛αñ▓ (fast_food, ele=-)
+(24 rows)
+
+
+================================================================
+ 8. LODGES ALONG FAMOUS ROUTES (tourism lodging within 1 km of route)
+================================================================
+            route            | route_km | lodges_within_1km | lodges_with_altitude 
+-----------------------------+----------+-------------------+----------------------
+ Annapurna Circuit           |      104 |               277 |                    0
+ Annapurna                   |       51 |               147 |                    0
+ Manaslu Circuit             |      105 |               111 |                    0
+ Manaslu                     |      104 |               102 |                    1
+ Annapurna Circuit           |       19 |                99 |                    1
+ Annapurna Circuit           |       36 |                79 |                    1
+ Mardi Himal trek            |       27 |                79 |                    1
+ Langtang Trek               |       27 |                78 |                    8
+ Annapurna Circuit           |       43 |                75 |                    0
+ Annapurna Circuit           |        3 |                48 |                    0
+ Manaslu Circuit             |       41 |                45 |                    1
+ Annapurna                   |       31 |                45 |                    1
+ Annapurna Base Camp Trek    |       20 |                44 |                    0
+ Annapurna                   |        9 |                36 |                    0
+ Manaslu                     |       14 |                34 |                    0
+ Annapurna Circuit           |       10 |                30 |                    0
+ Annapurna Circuit           |       10 |                21 |                    0
+ Annapurna Circuit           |        4 |                21 |                    0
+ Annapurna Circuit           |        2 |                19 |                    0
+ Annapurna Circuit           |        3 |                19 |                    0
+ Mardi Himal trek            |        4 |                16 |                    0
+ Annapurna Base Camp Trek    |        4 |                10 |                    0
+ Annapurna Circuit           |        0 |                 8 |                    0
+ Langtang Trek               |        4 |                 4 |                    0
+ Annapurna Circuit           |        1 |                 4 |                    0
+ Annapurna Circuit           |        3 |                 3 |                    0
+ Everest South Col           |       13 |                 0 |                    0
+ Mardi Himal Base Camp Trail |        1 |                 0 |                    0
+ Mardi Himal Base Camp Trail |        1 |                 0 |                    0
+(29 rows)
+
+
+================================================================
+ 9. PROTECTED AREAS (national parks, conservation areas)
+================================================================
+                name                |              name_en              |      kind      | protect_class | area_km2 
+------------------------------------+-----------------------------------+----------------+---------------+----------
+ αñàαñ¿αÑìΓÇìαñ¿αñ¬αÑéαñ░αÑìαñú αñ╕αñéαñ░αñòαÑìαñ╖αñú αñòαÑìαñ╖αÑçαññαÑìαñ░                  | Annapurna Conservation Area       | protected_area | 5             |     7561
+ αñ╢αÑç-αñ½αÑïαñòαñ╕αÑüαñúαÑìαñíαÑï αñ░αñ╛αñ╖αÑìαñƒαÑìαñ░αñ┐αñ» αñ¿αñ┐αñòαÑüαñ₧αÑìΓÇìαñ£            | Shey Phoksundo National Park      | national_park  |               |     3573
+ αñùαÑîαñ░αÑÇαñ╢αñéαñòαñ░ αñ╕αñéαñ░αñòαÑìαñ╖αñú αñòαÑìαñ╖αÑçαññαÑìαñ░                 | Gaurishankar Conservation Area    | protected_area |               |     2209
+ αñàαñ¬αñ┐ αñ¿αñ«αÑìαñ¬αñ╛ αñ╕αñéαñ░αñòαÑìαñ╖αñú αñòαÑìαñ╖αÑçαññαÑìαñ░                | Api Nampa Conservation Area       | protected_area | 6             |     1832
+ αñ▓αñ╛αñÖαÑìαñƒαñ╛αñÖαÑì αñ░αñ╛αñ╖αÑìαñƒαÑìαñ░αñ┐αñ» αñ¿αñ┐αñòαÑüαñ₧αÑìΓÇìαñ£               | Langtang National Park            | national_park  | 2             |     1808
+ αñòαñ₧αÑìαñÜαñ¿αñ£αñÖαÑìαñÿαñ╛ αñ╕αñéαñ░αñòαÑìαñ╖αñú αñòαÑìαñ╖αÑçαññαÑìαñ░                | Kanchanjunga Conservation Area    | protected_area | 5             |     1781
+ αñ«αñòαñ╛αñ▓αÑü αñ¼αñ░αÑüαñú αñ░αñ╛αñ╖αÑìαñƒαÑìαñ░αñ┐αñ» αñ¿αñ┐αñòαÑüαñ₧αÑìαñ£             | Makalu Barun National Park        | national_park  | 2             |     1727
+ αñ«αñ¿αñ╛αñ╕αÑìαñ▓αÑü αñ╕αñéαñ░αñòαÑìαñ╖αñú αñòαÑìαñ╖αÑçαññαÑìαñ░                   | Manaslu Conservation Area         | protected_area | 5             |     1636
+ αñóαÑïαñ░αñ¬αñ╛αñƒαñ¿ αñ╢αñ┐αñòαñ╛αñ░ αñåαñ░αñòαÑìαñ╖                 | Dhorpatan Hunting Reserve         | protected_area | 4             |     1323
+ αñÜαñ┐αññαñ╡αñ¿ αñ░αñ╛αñ╖αÑìαñƒαÑìαñ░αñ┐αñ» αñ¿αñ┐αñòαÑüαñ₧αÑìΓÇìαñ£                | Chitwan National Park             | national_park  | 2             |     1208
+ αñ╕αñùαñ░αñ«αñ╛αñÑαñ╛ αñ░αñ╛αñ╖αÑìαñƒαÑìαñ░αñ┐αñ» αñ¿αñ┐αñòαÑüαñ₧αÑìαñ£              | Sagarmatha National Park          | national_park  | 2             |     1134
+ Valmiki WLS/Tiger Reserve          |                                   | protected_area | 4             |      786
+ Sohelwa WLS                        |                                   | protected_area | 4             |      619
+ Askot Musk Deer Wildlife Sanctuary |                                   | protected_area | 4             |      614
+ αñ¬αñ░αÑìαñ╕αñ╛ αñ░αñ╛αñ╖αÑìαñƒαÑìαñ░αñ┐αñ» αñ¿αñ┐αñòαÑüαñ₧αÑìΓÇìαñ£                 | Parsa National Park               | national_park  | 2             |      576
+ Dudhwa Tiger Reserve               |                                   | protected_area | 4             |      550
+ αñ╢αÑüαñòαÑìαñ▓αñ╛αñ½αñ╛αñüαñƒ αñ░αñ╛αñ╖αÑìαñƒαÑìαñ░αñ┐αñ» αñ¿αñ┐αñòαÑüαñ₧αÑìΓÇìαñ£              | Shukla Phanta National Park       | national_park  | 2             |      397
+ Valmiki National park              |                                   | national_park  | 2             |      359
+ Dudhwa Tiger Reserve               |                                   | protected_area | 4             |      315
+ αñòαÑïαñ╢αÑÇ αñƒαñ¬αÑìαñ¬αÑü αñ╡αñ¿αÑìαñ»αñ£αñ¿αÑìαññαÑü αñåαñ░αñòαÑìαñ╖               | Koshi Tappu Wildlife Reserve      | protected_area | 4             |      142
+ αñ░αñ╛αñ░αñ╛ αñ░αñ╛αñ╖αÑìαñƒαÑìαñ░αñ┐αñ» αñ¿αñ┐αñòαÑüαñ₧αÑìΓÇìαñ£                 | Rara National Park                | national_park  |               |      114
+ αñ╢αñ┐αñ╡αñ¬αÑüαñ░αÑÇ αñ¿αñ╛αñùαñ╛αñ░αÑìαñ£αÑüαñ¿ αñ░αñ╛αñ╖αÑìαñƒαÑìαñ░αñ┐αñ» αñ¿αñ┐αñòαÑüαñ₧αÑìΓÇìαñ£       | ShivaPuri Nagarjuna National Park | national_park  | 2             |      103
+ Raniban                            | Raniban (forest)                  | protected_area |               |       18
+ αñòαÑâαñ╖αÑìαñúαñ╕αñ╛αñ░ αñ╕αñéαñ░αñòαÑìαñ╖αñú αñòαÑìαñ╖αÑçαññαÑìαñ░                  | Black Buck Conservation Area      | protected_area |               |       15
+ Askot Musk Deer Wildlife Sanctuary |                                   | protected_area | 4             |       12
+ Koshi Tappu Wildlife Reserve       |                                   | nature_reserve |               |        6
+ αñºαñ¿αÑüαñ╖αñ╛αñºαñ╛αñ« αñ╕αñéαñ░αñòαÑìαñ╖αñ┐αññ αñ╡αñ¿                  | Dhanushadham Protected Forest     | nature_reserve |               |        3
+                                    |                                   | nature_reserve |               |        2
+ Gumba 1                            |                                   | nature_reserve |               |        1
+ Gumba 1                            |                                   | nature_reserve |               |        1
+(30 rows)
+
+
+================================================================
+ 10. VILLAGES/TOWNS: how many have altitude (ele) tagged?
+================================================================
+       place       | total | with_altitude | pct_with_altitude 
+-------------------+-------+---------------+-------------------
+ hamlet            | 13854 |           109 |               0.8
+ village           |  3894 |            77 |               2.0
+ locality          |  1173 |            16 |               1.4
+ isolated_dwelling |   577 |            27 |               4.7
+ town              |   283 |             7 |               2.5
+ city              |    28 |             2 |               7.1
+(6 rows)
+
+
+=== END OF REPORT ===
