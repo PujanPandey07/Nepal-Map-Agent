@@ -145,10 +145,9 @@ if (-not $SkipDownload) {
     Write-Host "Source: $DownloadUrl"
     Write-Host "Destination: $PbfFile"
     # Download to a temp file; --fail makes HTTP errors (404, 500) a non-zero
-    # exit code instead of saving an error page as the PBF;
-    # --no-progress-meter keeps the log short (errors still show).
+    # exit code instead of saving an error page as the PBF.
     $PbfTmp = "$PbfFile.part"
-    curl.exe -L --fail --no-progress-meter -o $PbfTmp $DownloadUrl
+    curl.exe -L --fail -o $PbfTmp $DownloadUrl
     if ($LASTEXITCODE -ne 0) {
         Remove-Item $PbfTmp -ErrorAction SilentlyContinue
         throw "Failed to download $DownloadUrl (curl exit code $LASTEXITCODE)"
@@ -248,14 +247,12 @@ Write-Host "Image: $Osm2pgsqlImage"
 # The compose project is named "nepal-map-agent" (see docker-compose.yml), so
 # the network name does not depend on the folder name.
 # Flags match manual import: --create, --slim, --drop (clean temp tables), --hstore-all, --latlong, --cache 1000
-# --log-progress=false: no live progress counter (it becomes hundreds of lines
-# in the log file); the summary lines with counts and timings are still printed.
 docker run --rm `
     --network nepal-map-agent_default `
     -v "${DataDir}:/data" `
     -e PGPASSWORD=$DbPassword `
     $Osm2pgsqlImage `
-    --create --slim --drop --hstore-all --latlong --cache 1000 --log-progress=false `
+    --create --slim --drop --hstore-all --latlong --cache 1000 `
     -H nepal-postgis -P 5432 -U $DbUser -d $TargetDb `
     "/data/$PbfFileName"
 
