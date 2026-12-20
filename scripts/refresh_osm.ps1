@@ -2,10 +2,13 @@
 # Automates monthly refresh of OpenStreetMap data for Nepal PostGIS.
 #
 # Steps executed:
-#   a. Download new nepal-latest.osm.pbf into data/ (to a .part file first)
+#   a. Download new nepal-latest.osm.pbf into data/ (to a .part file first),
+#      verify it against Geofabrik's .md5 checksum, keep the previous file as
+#      nepal-latest.osm.pbf.prev; then check there is enough free disk space
 #   b. Create temporary database nepal_osm_next with PostGIS & hstore
 #   c. Run osm2pgsql import (--slim --latlong --hstore) into nepal_osm_next
-#   d. Sanity check: row count within range of old database, Chhatradev sanity
+#   d. Sanity check: row count within range of old database, Chhatradev sanity;
+#      then build derived tables (trek_routes) in the NEW database and check them
 #   e. Swap: stop geo-data, rename nepal_osm -> nepal_osm_old_<timestamp>,
 #      nepal_osm_next -> nepal_osm (rolled back if the second rename fails),
 #      then recreate geo-data.  geo-data is DOWN for the few seconds this takes.
@@ -13,6 +16,10 @@
 #
 # Every native command (docker, psql, curl) has its exit code checked:
 # $ErrorActionPreference = "Stop" does NOT cover failing native commands.
+#
+# For logging (and for the scheduled task) run it through run_refresh.ps1,
+# which writes everything to logs\refresh_<date>.log.
+# To undo a bad refresh: rollback_osm.ps1.
 
 param(
     [string]$DownloadUrl = "https://download.geofabrik.de/asia/nepal-latest.osm.pbf",
@@ -20,7 +27,12 @@ param(
     [string]$TargetDb = "nepal_osm_next",
     [switch]$TestOnly = $false,
     # LiveDb parameter allows testing rename swap on scratch databases without touching live nepal_osm
-    [string]$LiveDb = ""
+    [string]$LiveDb = "",
+    # osm2pgsql image pinned by digest: exactly the version that was tested.
+    # Change this deliberately (pull, run -TestOnly, then update the digest).
+    [string]$Osm2pgsqlImage = "iboates/osm2pgsql@sha256:6d15666f9a456b1d4d68832df568ef66c3f8511608bb2bbbc4371d4f9e78d655",
+    # Extra free space (GB) to require on top of the estimate; 0 = estimate only
+    [int]$ExtraFreeGB = 2
 )
 
 $ErrorActionPreference = "Stop"
@@ -75,6 +87,13 @@ if ($DbName -notmatch "^[A-Za-z0-9_]+$") {
     throw "LiveDb must contain only letters, digits and underscores"
 }
 
+# Step 2 runs DROP DATABASE on $TargetDb.  Make sure it can never be the live
+# database, one of its backups, or one of PostgreSQL's own databases.
+$ProtectedDbs = @($DbName, "postgres", "template0", "template1", "template_postgis")
+if ($ProtectedDbs -contains $TargetDb -or $TargetDb -like "${DbName}_old_*" -or $TargetDb -like "${DbName}_failed_*") {
+    throw "Refusing to run: TargetDb '$TargetDb' is a protected database (it would be dropped in step 2)."
+}
+
 # --- helpers --------------------------------------------------------------------
 
 function Assert-LastExit([string]$What) {
@@ -100,6 +119,16 @@ function Get-PsqlCount([string]$Db, [string]$Sql) {
     return $n
 }
 
+# Like Get-PsqlCount but for big numbers (database sizes in bytes overflow [int]).
+function Get-PsqlInt64([string]$Db, [string]$Sql) {
+    $raw = Invoke-Psql $Db $Sql
+    $n = [int64]0
+    if (-not [int64]::TryParse($raw, [ref]$n)) {
+        throw "Expected a number from psql on '$Db' but got: '$raw'"
+    }
+    return $n
+}
+
 function Test-GeoDataContainer {
     $names = docker ps -a --filter "name=^nepal-geo-data$" --format "{{.Names}}"
     return [bool]$names
@@ -116,12 +145,42 @@ if (-not $SkipDownload) {
     Write-Host "Source: $DownloadUrl"
     Write-Host "Destination: $PbfFile"
     # Download to a temp file; --fail makes HTTP errors (404, 500) a non-zero
-    # exit code instead of saving an error page as the PBF.
+    # exit code instead of saving an error page as the PBF;
+    # --no-progress-meter keeps the log short (errors still show).
     $PbfTmp = "$PbfFile.part"
-    curl.exe -L --fail -o $PbfTmp $DownloadUrl
+    curl.exe -L --fail --no-progress-meter -o $PbfTmp $DownloadUrl
     if ($LASTEXITCODE -ne 0) {
         Remove-Item $PbfTmp -ErrorAction SilentlyContinue
         throw "Failed to download $DownloadUrl (curl exit code $LASTEXITCODE)"
+    }
+
+    # Verify the download against the checksum Geofabrik publishes next to
+    # every file (<url>.md5, content: "<md5>  <filename>").  This catches
+    # truncated or corrupted downloads.  No checksum -> no import (fail closed).
+    $Md5Tmp = "$PbfTmp.md5"
+    curl.exe -L --fail -s -o $Md5Tmp "$DownloadUrl.md5"
+    if ($LASTEXITCODE -ne 0) {
+        Remove-Item $PbfTmp, $Md5Tmp -ErrorAction SilentlyContinue
+        throw "Failed to download checksum $DownloadUrl.md5 (curl exit code $LASTEXITCODE)"
+    }
+    $expectedMd5 = ((Get-Content $Md5Tmp -Raw).Trim() -split "\s+")[0].ToLower()
+    Remove-Item $Md5Tmp -ErrorAction SilentlyContinue
+    if ($expectedMd5 -notmatch "^[0-9a-f]{32}$") {
+        Remove-Item $PbfTmp -ErrorAction SilentlyContinue
+        throw "Checksum file did not contain an MD5 hash (got '$expectedMd5')"
+    }
+    $actualMd5 = (Get-FileHash -Algorithm MD5 -Path $PbfTmp).Hash.ToLower()
+    if ($actualMd5 -ne $expectedMd5) {
+        Remove-Item $PbfTmp -ErrorAction SilentlyContinue
+        throw "Checksum mismatch: expected $expectedMd5, got $actualMd5. Download discarded."
+    }
+    Write-Host "Checksum OK (MD5 $actualMd5)" -ForegroundColor Green
+
+    # Keep the previous file until next time, so an older version can always
+    # be re-imported.  Only one .prev is kept.
+    if (Test-Path $PbfFile) {
+        Move-Item -Force $PbfFile "$PbfFile.prev"
+        Write-Host "Previous file kept as $PbfFile.prev"
     }
     Move-Item -Force $PbfTmp $PbfFile
 } else {
@@ -140,6 +199,40 @@ if (-not (Test-Path $PbfFile)) {
 
 $PbfFileName = Split-Path -Leaf $PbfFile
 
+# --- Free disk space check ------------------------------------------------------
+# The import needs room for a second full database plus osm2pgsql's temporary
+# tables (dropped at the end), so we require about 2x the live database size.
+# Two places are checked, and the smaller one decides:
+#   - inside the postgis container: the filesystem holding PostgreSQL's data
+#   - on Windows: the drive holding Docker Desktop's disk image (by default
+#     under %LOCALAPPDATA%), because that file grows on the real drive.
+Write-Host "`nChecking free disk space..." -ForegroundColor Yellow
+$liveBytes = [int64]0
+try {
+    $liveBytes = Get-PsqlInt64 "postgres" "SELECT pg_database_size('$DbName');"
+} catch {
+    Write-Warning "Could not read the size of '$DbName'; assuming 4 GB."
+    $liveBytes = [int64]4GB
+}
+$neededBytes = [int64]($liveBytes * 2) + ([int64]$ExtraFreeGB * 1GB)
+
+$pgDataDir = Invoke-Psql "postgres" "SHOW data_directory;"
+$dfOut = docker exec nepal-postgis df -Pk $pgDataDir
+Assert-LastExit "df inside nepal-postgis"
+$containerFree = [int64](((($dfOut | Select-Object -Last 1) -split "\s+")[3])) * 1KB
+
+$freeBytes = $containerFree
+if ($env:LOCALAPPDATA) {
+    $hostDrive = Get-PSDrive -Name $env:LOCALAPPDATA.Substring(0, 1) -ErrorAction SilentlyContinue
+    if ($hostDrive -and $hostDrive.Free -lt $freeBytes) { $freeBytes = [int64]$hostDrive.Free }
+}
+
+$fmt = { param($b) "{0:N1} GB" -f ($b / 1GB) }
+Write-Host ("Live database: {0}; needed: {1}; free: {2}" -f (& $fmt $liveBytes), (& $fmt $neededBytes), (& $fmt $freeBytes))
+if ($freeBytes -lt $neededBytes) {
+    throw ("Not enough free disk space: need {0}, have {1}. Free some space (e.g. drop old databases) and retry." -f (& $fmt $neededBytes), (& $fmt $freeBytes))
+}
+
 # --- Step b: Create temporary database $TargetDb --------------------------------
 Write-Host "`n[2/6] Preparing $TargetDb database..." -ForegroundColor Yellow
 
@@ -150,16 +243,19 @@ $null = Invoke-Psql $TargetDb "CREATE EXTENSION IF NOT EXISTS hstore;"
 
 # --- Step c: Run osm2pgsql import into $TargetDb --------------------------------
 Write-Host "`n[3/6] Running osm2pgsql import into $TargetDb..." -ForegroundColor Yellow
+Write-Host "Image: $Osm2pgsqlImage"
 
 # The compose project is named "nepal-map-agent" (see docker-compose.yml), so
 # the network name does not depend on the folder name.
 # Flags match manual import: --create, --slim, --drop (clean temp tables), --hstore-all, --latlong, --cache 1000
+# --log-progress=false: no live progress counter (it becomes hundreds of lines
+# in the log file); the summary lines with counts and timings are still printed.
 docker run --rm `
     --network nepal-map-agent_default `
     -v "${DataDir}:/data" `
     -e PGPASSWORD=$DbPassword `
-    iboates/osm2pgsql `
-    --create --slim --drop --hstore-all --latlong --cache 1000 `
+    $Osm2pgsqlImage `
+    --create --slim --drop --hstore-all --latlong --cache 1000 --log-progress=false `
     -H nepal-postgis -P 5432 -U $DbUser -d $TargetDb `
     "/data/$PbfFileName"
 
@@ -203,6 +299,44 @@ if ($chhatradevCount -lt 50) {
 }
 
 Write-Host "Sanity checks PASSED!" -ForegroundColor Green
+
+# --- Step d2: Derived tables ----------------------------------------------------
+# Tables we build ourselves from the imported OSM data (not made by osm2pgsql).
+# They are built in the NEW database before the swap, so geo-data finds them
+# the moment it restarts, and a failure here stops the refresh while the live
+# database is still untouched.
+Write-Host "`n[4/6] Building derived tables in $TargetDb..." -ForegroundColor Yellow
+
+$TrekRoutesSql = Join-Path $ProjectRoot "services\geo-data\sql\trek_routes.sql"
+if (-not (Test-Path $TrekRoutesSql)) {
+    throw "Missing $TrekRoutesSql (needed to build the trek_routes table)"
+}
+docker cp "$TrekRoutesSql" nepal-postgis:/tmp/trek_routes.sql
+Assert-LastExit "docker cp trek_routes.sql"
+docker exec nepal-postgis psql -U $DbUser -d $TargetDb -v ON_ERROR_STOP=1 -q -f /tmp/trek_routes.sql
+Assert-LastExit "building trek_routes in $TargetDb"
+
+$newRouteCount = Get-PsqlCount $TargetDb "SELECT count(*) FROM trek_routes;"
+Write-Host "New DB trek_routes: $newRouteCount"
+
+$oldRouteCount = $null
+try {
+    $oldRouteCount = Get-PsqlCount $DbName "SELECT count(*) FROM trek_routes;"
+} catch {
+    Write-Warning "Could not read trek_routes from '$DbName' (not built there yet?); skipping the route-count comparison."
+}
+
+if ($null -ne $oldRouteCount -and $oldRouteCount -gt 0) {
+    Write-Host "Old DB trek_routes: $oldRouteCount"
+    $minRoutes = [int]($oldRouteCount * 0.80)
+    if ($newRouteCount -lt $minRoutes) {
+        throw "Sanity check failed: trek_routes dropped from $oldRouteCount to $newRouteCount (expected at least $minRoutes)."
+    }
+} elseif ($newRouteCount -lt 1) {
+    throw "Sanity check failed: trek_routes is empty in $TargetDb."
+}
+
+Write-Host "Derived tables OK!" -ForegroundColor Green
 
 if ($TestOnly) {
     Write-Host "`n[5/6] TestOnly mode enabled: skipping database swap. Active database '$DbName' was left completely untouched." -ForegroundColor Green

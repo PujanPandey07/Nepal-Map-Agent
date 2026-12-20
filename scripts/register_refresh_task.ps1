@@ -1,5 +1,7 @@
 # scripts/register_refresh_task.ps1
-# Creates a Windows Task Scheduler entry to run refresh_osm.ps1 on the 1st of every month at 02:00 AM.
+# Creates a Windows Task Scheduler entry that runs run_refresh.ps1 (which runs
+# refresh_osm.ps1 and writes logs\refresh_<date>.log) on the 1st of every
+# month at 02:00 AM.
 #
 # Run this once in PowerShell as Administrator:
 #   powershell -ExecutionPolicy Bypass -File scripts/register_refresh_task.ps1
@@ -11,7 +13,7 @@
 $ErrorActionPreference = "Stop"
 
 $TaskName = "NepalOSM_MonthlyRefresh"
-$ScriptPath = Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) "refresh_osm.ps1"
+$ScriptPath = Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) "run_refresh.ps1"
 
 Write-Host "Registering monthly Task Scheduler job: $TaskName"
 Write-Host "Target script: $ScriptPath"

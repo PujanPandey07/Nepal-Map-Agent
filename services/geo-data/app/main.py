@@ -6,8 +6,9 @@ import math
 import os
 import sys
 from contextlib import asynccontextmanager
+from typing import Literal, Optional
 
-from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi import FastAPI, HTTPException, Path, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 import pyproj
@@ -37,8 +38,11 @@ from app.models import (
     HealthResponse,
     ProfileResponse,
     ResolveResponse,
+    RouteDetailResponse,
+    RouteListResponse,
 )
 from app.resolve_client import ResolveError, parse_candidates, pick_best, resolve_place, resolve_query
+from app.routes_client import get_route, search_routes
 
 # psycopg (async) requires SelectorEventLoop on Windows; uvicorn defaults to
 # ProactorEventLoop which is incompatible.  Switch early before the loop starts.
@@ -50,6 +54,12 @@ logger = logging.getLogger("geo-data")
 DATA_WARNING = (
     "OSM coverage in rural Nepal is incomplete. "
     "Absence of a facility does not mean it does not exist."
+)
+
+ROUTE_DATA_WARNING = (
+    "Route lines come from OpenStreetMap and may be incomplete, have gaps "
+    "(see num_parts) or include side branches. They show where a trek goes, "
+    "not an itinerary: days, stages and conditions must be checked separately."
 )
 
 # Limits for /amenities/area
@@ -76,7 +86,8 @@ async def lifespan(app: FastAPI):
     try:
         await init_pool()
     except Exception as e:
-        logger.warning("Database pool could not be initialized at startup: %s", e)
+        logger.warning(
+            "Database pool could not be initialized at startup: %s", e)
     yield
     await close_pool()
 
@@ -84,7 +95,8 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="geo-data service", lifespan=lifespan)
 
 # Restrict CORS to configured origins (default localhost dev ports)
-_origins = os.getenv("CORS_ORIGINS", "http://localhost:3000,http://localhost:8000,http://127.0.0.1:3000,http://127.0.0.1:8000").split(",")
+_origins = os.getenv(
+    "CORS_ORIGINS", "http://localhost:3000,http://localhost:8000,http://127.0.0.1:3000,http://127.0.0.1:8000").split(",")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[o.strip() for o in _origins if o.strip()],
@@ -159,7 +171,8 @@ async def health(request: Request):
 @app.get("/resolve", response_model=ResolveResponse)
 async def get_resolve(
     request: Request,
-    q: str = Query(..., min_length=1, description="Nepal place name to look up"),
+    q: str = Query(..., min_length=1,
+                   description="Nepal place name to look up"),
 ):
     """
     Resolve a Nepal place name to coordinates.
@@ -176,7 +189,8 @@ async def get_resolve(
         return res
     except ResolveError as e:
         logger.error("Resolve error: %s", e)
-        raise HTTPException(status_code=502, detail="Geocoding service unavailable")
+        raise HTTPException(
+            status_code=502, detail="Geocoding service unavailable")
 
 
 @app.get("/profile", response_model=ProfileResponse)
@@ -253,7 +267,8 @@ async def get_amenities(
         amenities = await fetch_amenities(lat, lon, radius_m)
     except DBError as e:
         logger.error("Database error in /amenities: %s", e)
-        raise HTTPException(status_code=502, detail="Spatial database query failed")
+        raise HTTPException(
+            status_code=502, detail="Spatial database query failed")
 
     # Group into ordered categories
     categories: dict[str, list] = {cat: [] for cat in CATEGORY_ORDER}
@@ -283,7 +298,8 @@ def _haversine_distance_m(lat1: float, lon1: float, lat2: float, lon2: float) ->
     phi2 = math.radians(lat2)
     dphi = math.radians(lat2 - lat1)
     dlam = math.radians(lon2 - lon1)
-    a = math.sin(dphi / 2.0) ** 2 + math.cos(phi1) * math.cos(phi2) * math.sin(dlam / 2.0) ** 2
+    a = math.sin(dphi / 2.0) ** 2 + math.cos(phi1) * \
+        math.cos(phi2) * math.sin(dlam / 2.0) ** 2
     return 2.0 * r * math.atan2(math.sqrt(a), math.sqrt(1.0 - a))
 
 
@@ -324,7 +340,8 @@ async def post_amenities_area(request: Request, body: AreaAmenitiesRequest):
         s_geom = _polygonal_only(s_geom)
         minx, miny, maxx, maxy = s_geom.bounds
         if minx < -180 or maxx > 180 or miny < -90 or maxy > 90:
-            raise HTTPException(status_code=422, detail="Coordinates must be within EPSG:4326")
+            raise HTTPException(
+                status_code=422, detail="Coordinates must be within EPSG:4326")
     except HTTPException:
         raise
     except Exception:
@@ -356,7 +373,8 @@ async def post_amenities_area(request: Request, body: AreaAmenitiesRequest):
                 inter_m2 = abs(inter_area_m2)
                 if tot_area_m2 > 0:
                     raw_frac = 1.0 - (inter_m2 / tot_area_m2)
-                    outside_nepal_fraction = round(max(0.0, min(1.0, raw_frac)), 3)
+                    outside_nepal_fraction = round(
+                        max(0.0, min(1.0, raw_frac)), 3)
                     if outside_nepal_fraction > 0.0:
                         note = "Part of the requested area lies outside Nepal coverage boundaries."
             else:
@@ -382,10 +400,12 @@ async def post_amenities_area(request: Request, body: AreaAmenitiesRequest):
         amenities = await fetch_amenities_area(geojson_str, timeout_seconds=10.0)
     except TimeoutError as exc:
         logger.error("Area amenities timeout: %s", exc)
-        raise HTTPException(status_code=504, detail="Area query timed out after 10s")
+        raise HTTPException(
+            status_code=504, detail="Area query timed out after 10s")
     except DBError as exc:
         logger.error("Area amenities database error: %s", exc)
-        raise HTTPException(status_code=502, detail="Spatial database query failed")
+        raise HTTPException(
+            status_code=502, detail="Spatial database query failed")
 
     # Aggregate area statistics
     by_category: dict[str, int] = {cat: 0 for cat in CATEGORY_ORDER}
@@ -419,7 +439,8 @@ async def post_amenities_area(request: Request, body: AreaAmenitiesRequest):
     for cat in CATEGORY_ORDER:
         cat_items = [a for a in amenities if a.get("category", "other") == cat]
         cat_items.sort(
-            key=lambda a: _haversine_distance_m(ref_lat, ref_lon, a["lat"], a["lon"])
+            key=lambda a: _haversine_distance_m(
+                ref_lat, ref_lon, a["lat"], a["lon"])
         )
         if len(cat_items) > body.top_n:
             truncated[cat] = True
@@ -443,4 +464,83 @@ async def post_amenities_area(request: Request, body: AreaAmenitiesRequest):
         "near_lat": body.near_lat,
         "near_lon": body.near_lon,
         "note": note,
+    }
+
+
+# ── routes (treks / hiking routes) ───────────────────────────────────────────
+# Data: the trek_routes table, built by sql/trek_routes.sql.
+# Database access lives in app/routes_client.py; these endpoints only handle
+# HTTP: read the parameters, call routes_client, shape the response.
+
+@app.get("/routes", response_model=RouteListResponse)
+async def list_routes(
+    request: Request,
+    q: Optional[str] = Query(
+        None, min_length=1, max_length=100,
+        description="Search text matched against name, English name and ref (e.g. 'annapurna', 'AC')",
+    ),
+    limit: int = Query(
+        20, ge=1, le=100, description="Maximum number of routes (1 – 100)"),
+    include_unnamed: bool = Query(
+        False, description="Also return routes that have no name"),
+):
+    """
+    Hiking / trek routes mapped in OpenStreetMap, longest first.
+
+    Without *q*: lists all named routes.  With *q*: only routes whose name,
+    English name or ref contains the text (case-insensitive).
+    Lines are not included here; fetch one route with GET /routes/{relation_id}.
+    *data_warning* must be surfaced to users.
+    """
+    validate_query_params(request, {"q", "limit", "include_unnamed"})
+    try:
+        routes = await search_routes(q=q, limit=limit, include_unnamed=include_unnamed)
+    except DBError as e:
+        logger.error("Database error in /routes: %s", e)
+        raise HTTPException(
+            status_code=502, detail="Spatial database query failed")
+
+    return {
+        "source": "osm",
+        "data_as_of": await get_data_as_of(),
+        "query": q,
+        "count": len(routes),
+        "routes": routes,
+        "data_warning": ROUTE_DATA_WARNING,
+    }
+
+
+@app.get("/routes/{relation_id}", response_model=RouteDetailResponse)
+async def get_route_detail(
+    request: Request,
+    relation_id: int = Path(..., gt=0,
+                            description="OpenStreetMap relation id of the route"),
+    detail: Literal["low", "full"] = Query(
+        "low", description="'low' = simplified line (smaller, ~50 m precision), 'full' = every point",
+    ),
+):
+    """
+    One route with its line as GeoJSON (MultiLineString), bounding box and,
+    for continuous routes, start and end points.
+
+    Returns 404 if no hiking route has this relation id.
+    *data_warning* must be surfaced to users.
+    """
+    validate_query_params(request, {"detail"})
+    try:
+        route = await get_route(relation_id, detail=detail)
+    except DBError as e:
+        logger.error("Database error in /routes/%s: %s", relation_id, e)
+        raise HTTPException(
+            status_code=502, detail="Spatial database query failed")
+
+    if route is None:
+        raise HTTPException(
+            status_code=404, detail=f"No hiking route with relation id {relation_id}")
+
+    return {
+        **route,
+        "source": "osm",
+        "data_as_of": await get_data_as_of(),
+        "data_warning": ROUTE_DATA_WARNING,
     }

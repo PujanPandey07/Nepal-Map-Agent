@@ -111,13 +111,14 @@ function Run-Check {
     }
 }
 
-# 1. Health check & data_as_of match
-Run-Check -Name "GET /health (status=ok, data_as_of=2026-10-29)" `
+# 1. Health check & data_as_of present
+# (any valid date: it changes with every monthly refresh, so no fixed value)
+Run-Check -Name "GET /health (status=ok, data_as_of is a date)" `
     -Url "$BaseUrl/health" `
     -ExpectedStatus 200 `
     -Validator {
         param($res)
-        $res.status -eq "ok" -and $res.data_as_of -eq "2026-10-29"
+        $res.status -eq "ok" -and $res.data_as_of -match "^\d{4}-\d{2}-\d{2}$"
     }
 
 # 2. Ambiguous query: Durbar Square
@@ -175,6 +176,29 @@ Run-Check -Name "POST /amenities/area (Chhatradev boundary code: 55102, total > 
         param($res)
         $res.summary.total -gt 0 -and $res.summary.by_category.health -gt 0
     }
+
+# 8. Routes: search finds the Annapurna Circuit (needs the trek_routes table)
+Run-Check -Name "GET /routes?q=annapurna (finds Annapurna Circuit)" `
+    -Url "$BaseUrl/routes?q=annapurna" `
+    -ExpectedStatus 200 `
+    -Validator {
+        param($res)
+        $res.count -ge 1 -and (@($res.routes | Where-Object { $_.relation_id -eq 1187310 }).Count -eq 1)
+    }
+
+# 9. Routes: one route with its GeoJSON line
+Run-Check -Name "GET /routes/1187310 (MultiLineString geometry)" `
+    -Url "$BaseUrl/routes/1187310" `
+    -ExpectedStatus 200 `
+    -Validator {
+        param($res)
+        $res.geometry.type -eq "MultiLineString" -and $res.length_km -gt 100
+    }
+
+# 10. Routes: unknown id returns 404
+Run-Check -Name "GET /routes/999999999 (unknown route returns HTTP 404)" `
+    -Url "$BaseUrl/routes/999999999" `
+    -ExpectedStatus 404
 
 Write-Host "`n----------------------------------------------------------"
 if ($script:ErrorCount -eq 0) {
