@@ -1,0 +1,6 @@
+# services/geo-mcp/requirements.txt
+# Pinned versions: what this service was built and tested with.
+
+mcp==2.4.0            # official MCP Python SDK (MCPServer, Streamable HTTP transport)
+httpx==0.29.0         # HTTP client for calling the geo-data REST API
+python-dotenv==1.2.4  # reads settings from the .env file during local development
