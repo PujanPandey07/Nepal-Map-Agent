@@ -8,3 +8,7 @@ mapenv/
 data/*.osm.pbf.*
 logs/
 disenv/
+mcpenv/
+disenv/
+logs/
+data/*.osm.pbf.*

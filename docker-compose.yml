@@ -53,7 +53,33 @@ services:
       interval: 30s
       timeout: 5s
       retries: 3
-      start_period: 40s   # first start loads the boundary data
+      start_period: 40s # first start loads the boundary data
+    restart: unless-stopped
+
+  geo-mcp:
+    # MCP server: offers geo-data as tools for AI assistants (thin adapter,
+    # no database access of its own).
+    build:
+      context: ./services/geo-mcp
+      dockerfile: Dockerfile
+    container_name: nepal-geo-mcp
+    ports:
+      # Bind strictly to localhost (for MCP Inspector / local clients).
+      # Other containers reach it as http://nepal-geo-mcp:8004/mcp
+      - "127.0.0.1:8004:8004"
+    environment:
+      # East-west traffic: call geo-data directly inside the Docker network
+      GEO_DATA_URL: http://nepal-geo-data:8001
+      MCP_HOST: 0.0.0.0
+      MCP_PORT: 8004
+      # API key hashes (name:sha256,...) from .env; empty = no authentication.
+      # Create keys with: services/geo-mcp/scripts/new_api_key.py <client-name>
+      GEO_MCP_API_KEYS: ${GEO_MCP_API_KEYS:-}
+      MCP_RATE_LIMIT_PER_MIN: ${GEO_MCP_RATE_LIMIT_PER_MIN:-60}
+    depends_on:
+      geo-data:
+        condition: service_healthy
+    # Health check is defined in the Dockerfile (GET /health)
     restart: unless-stopped
 
 volumes:
