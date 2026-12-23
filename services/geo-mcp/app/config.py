@@ -50,3 +50,18 @@ MCP_PORT: int = int(os.getenv("MCP_PORT", "8004"))
 MCP_PATH: str = os.getenv("MCP_PATH", "/mcp")
 
 LOG_LEVEL: str = os.getenv("LOG_LEVEL", "INFO").upper()
+
+
+# ── Security ─────────────────────────────────────────────────────────────────
+
+# Allowed API keys, stored as HASHES (never the keys themselves), one entry per
+# client:   name:sha256hex,name2:sha256hex
+# Create one with:  python scripts/new_api_key.py <client-name>
+# Empty = authentication OFF (local development, MCP Inspector without a key).
+# (In the project .env it is called GEO_MCP_API_KEYS, since that file is shared
+#  by all services; docker-compose passes it to the container.)
+MCP_API_KEYS: str = os.getenv(
+    "MCP_API_KEYS") or os.getenv("GEO_MCP_API_KEYS", "")
+
+# Maximum tool calls per client per minute.  0 = no limit.
+MCP_RATE_LIMIT_PER_MIN: int = int(os.getenv("MCP_RATE_LIMIT_PER_MIN", "60"))
